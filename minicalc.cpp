@@ -1,7 +1,7 @@
 /*
-* Задача: Создать консольную программу, которая будет предлагать пользователю меню различных математических операций и анализа чисел.
-* Разработчик: @Anton_Nirvana
-* Дата: 31.10.2025
+* Р—Р°РґР°С‡Р°: РЎРѕР·РґР°С‚СЊ РєРѕРЅСЃРѕР»СЊРЅСѓСЋ РїСЂРѕРіСЂР°РјРјСѓ, РєРѕС‚РѕСЂР°СЏ Р±СѓРґРµС‚ РїСЂРµРґР»Р°РіР°С‚СЊ РїРѕР»СЊР·РѕРІР°С‚РµР»СЋ РјРµРЅСЋ СЂР°Р·Р»РёС‡РЅС‹С… РјР°С‚РµРјР°С‚РёС‡РµСЃРєРёС… РѕРїРµСЂР°С†РёР№ Рё Р°РЅР°Р»РёР·Р° С‡РёСЃРµР».
+* Р Р°Р·СЂР°Р±РѕС‚С‡РёРє: @Anton_Nirvana
+* Р”Р°С‚Р°: 31.10.2025
 */
 
 #include <iostream>
@@ -14,8 +14,8 @@ int main()
 	SetConsoleCP(1251);
 	SetConsoleOutputCP(1251);
 
-	// Константы
-	const std::string EXIT_COMMAND = "выход";
+	// РљРѕРЅСЃС‚Р°РЅС‚С‹
+	const std::string EXIT_COMMAND = "РІС‹С…РѕРґ";
 	const int MAX_FACTORIAL_VALUE = 20;
 	const int MAX_POWER_EXPONENT = 10;
 	const int MAX_SUM_N = 100000;
@@ -23,24 +23,24 @@ int main()
 
 	bool isRunning = true;
 	do {
-		std::println("--- Интерактивный Мини-Калькулятор ---");
-		std::println("Выберите операцию: ");
-		std::println("1. Вычислить факториал числа");
-		std::println("2. Возвести число в степень");
-		std::println("3. Найти сумму чисел от 1 до N");
-		std::println("4. Выход");
+		std::println("--- РРЅС‚РµСЂР°РєС‚РёРІРЅС‹Р№ РњРёРЅРё-РљР°Р»СЊРєСѓР»СЏС‚РѕСЂ ---");
+		std::println("Р’С‹Р±РµСЂРёС‚Рµ РѕРїРµСЂР°С†РёСЋ: ");
+		std::println("1. Р’С‹С‡РёСЃР»РёС‚СЊ С„Р°РєС‚РѕСЂРёР°Р» С‡РёСЃР»Р°");
+		std::println("2. Р’РѕР·РІРµСЃС‚Рё С‡РёСЃР»Рѕ РІ СЃС‚РµРїРµРЅСЊ");
+		std::println("3. РќР°Р№С‚Рё СЃСѓРјРјСѓ С‡РёСЃРµР» РѕС‚ 1 РґРѕ N");
+		std::println("4. Р’С‹С…РѕРґ");
 		
 		std::string userInput;
 		int userChoose;
 		try
 		{
-			std::print("Введите ваш выбор (1-4): ");
+			std::print("Р’РІРµРґРёС‚Рµ РІР°С€ РІС‹Р±РѕСЂ (1-4): ");
 			std::getline(std::cin, userInput);
 			userChoose = std::stoi(userInput);
 		}
 		catch (const std::invalid_argument&)
 		{
-			std::println("Ввод не должен быть в виде символа");
+			std::println("Р’РІРѕРґ РЅРµ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РІ РІРёРґРµ СЃРёРјРІРѕР»Р°");
 			continue;
 		}
 
@@ -51,12 +51,12 @@ int main()
 			int getNum;
 			while (true)
 			{
-				std::print("Введите целое, неотрицательное число или '{0}' для выхода из этого режима: ", EXIT_COMMAND);
+				std::print("Р’РІРµРґРёС‚Рµ С†РµР»РѕРµ, РЅРµРѕС‚СЂРёС†Р°С‚РµР»СЊРЅРѕРµ С‡РёСЃР»Рѕ РёР»Рё '{0}' РґР»СЏ РІС‹С…РѕРґР° РёР· СЌС‚РѕРіРѕ СЂРµР¶РёРјР°: ", EXIT_COMMAND);
 				std::getline(std::cin, userInput);
 
 				if (userInput == EXIT_COMMAND)
 				{
-					std::println("Выход из выбранного режима.");
+					std::println("Р’С‹С…РѕРґ РёР· РІС‹Р±СЂР°РЅРЅРѕРіРѕ СЂРµР¶РёРјР°.");
 					break;
 				}
 				try
@@ -64,19 +64,19 @@ int main()
 					getNum = std::stoi(userInput);
 					if (getNum <= 0)
 					{
-						std::println("Ошибка: Число должно быть неотрицательным.");
+						std::println("РћС€РёР±РєР°: Р§РёСЃР»Рѕ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РЅРµРѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рј.");
 						continue;
 					}
 					if (getNum > MAX_FACTORIAL_VALUE)
 					{
-						std::println("Ошибка: Число слишком велико. Пожалуйста, введите до {0}.", MAX_FACTORIAL_VALUE);
+						std::println("РћС€РёР±РєР°: Р§РёСЃР»Рѕ СЃР»РёС€РєРѕРј РІРµР»РёРєРѕ. РџРѕР¶Р°Р»СѓР№СЃС‚Р°, РІРІРµРґРёС‚Рµ РґРѕ {0}.", MAX_FACTORIAL_VALUE);
 						continue;
 					}
 					break;
 				}
 				catch (const std::invalid_argument&)
 				{
-					std::println("Ошибка: ввод не должен содержать какой-либо символ.");
+					std::println("РћС€РёР±РєР°: РІРІРѕРґ РЅРµ РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ РєР°РєРѕР№-Р»РёР±Рѕ СЃРёРјРІРѕР».");
 					continue;
 				}
 			}
@@ -88,7 +88,7 @@ int main()
 					factorialResult = factorialResult * i;
 				}
 				system("cls");
-				std::println("Факториал числа {0} равен: {1}", getNum, factorialResult);
+				std::println("Р¤Р°РєС‚РѕСЂРёР°Р» С‡РёСЃР»Р° {0} СЂР°РІРµРЅ: {1}", getNum, factorialResult);
 			}
 			isRunning = false;
 			break;
@@ -99,13 +99,13 @@ int main()
 			int exponent;
 			while (true)
 			{
-				// Для переменной base
-				std::print("Введите базовое вещественное число или '{0}' для выхода из этого режима: ", EXIT_COMMAND);
+				// Р”Р»СЏ РїРµСЂРµРјРµРЅРЅРѕР№ base
+				std::print("Р’РІРµРґРёС‚Рµ Р±Р°Р·РѕРІРѕРµ РІРµС‰РµСЃС‚РІРµРЅРЅРѕРµ С‡РёСЃР»Рѕ РёР»Рё '{0}' РґР»СЏ РІС‹С…РѕРґР° РёР· СЌС‚РѕРіРѕ СЂРµР¶РёРјР°: ", EXIT_COMMAND);
 				std::getline(std::cin, userInput);
 
 				if (userInput == EXIT_COMMAND)
 				{
-					std::println("Выход из выбранного режима.");
+					std::println("Р’С‹С…РѕРґ РёР· РІС‹Р±СЂР°РЅРЅРѕРіРѕ СЂРµР¶РёРјР°.");
 					break;
 				}
 
@@ -115,17 +115,17 @@ int main()
 				}
 				catch (const std::invalid_argument&)
 				{
-					std::println("Ошибка: ввод не должен содержать какой-либо символ.");
+					std::println("РћС€РёР±РєР°: РІРІРѕРґ РЅРµ РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ РєР°РєРѕР№-Р»РёР±Рѕ СЃРёРјРІРѕР».");
 					continue;
 				}
 
-				// Для переменной exponent
-				std::print("Введите целую неотрицательную степень или '{0}' для выхода из этого режима: ", EXIT_COMMAND);
+				// Р”Р»СЏ РїРµСЂРµРјРµРЅРЅРѕР№ exponent
+				std::print("Р’РІРµРґРёС‚Рµ С†РµР»СѓСЋ РЅРµРѕС‚СЂРёС†Р°С‚РµР»СЊРЅСѓСЋ СЃС‚РµРїРµРЅСЊ РёР»Рё '{0}' РґР»СЏ РІС‹С…РѕРґР° РёР· СЌС‚РѕРіРѕ СЂРµР¶РёРјР°: ", EXIT_COMMAND);
 				std::getline(std::cin, userInput);
 
 				if (userInput == EXIT_COMMAND)
 				{
-					std::println("Выход из выбранного режима.");
+					std::println("Р’С‹С…РѕРґ РёР· РІС‹Р±СЂР°РЅРЅРѕРіРѕ СЂРµР¶РёРјР°.");
 					break;
 				}
 
@@ -136,12 +136,12 @@ int main()
 				}
 				catch (const std::invalid_argument&)
 				{
-					std::println("Ошибка: ввод не должен содержать какой-либо символ.");
+					std::println("РћС€РёР±РєР°: РІРІРѕРґ РЅРµ РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ РєР°РєРѕР№-Р»РёР±Рѕ СЃРёРјРІРѕР».");
 					continue;
 				}
 				if (exponent < 0 || exponent > MAX_POWER_EXPONENT)
 				{
-					std::println("Степень должна быть неотрицательна и не превышать {0}", MAX_POWER_EXPONENT);
+					std::println("РЎС‚РµРїРµРЅСЊ РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РЅРµРѕС‚СЂРёС†Р°С‚РµР»СЊРЅР° Рё РЅРµ РїСЂРµРІС‹С€Р°С‚СЊ {0}", MAX_POWER_EXPONENT);
 					continue;
 				}
 				break;
@@ -153,14 +153,14 @@ int main()
 				if (exponent == 0)
 				{
 					system("cls");
-					std::println("Число {0} в степени {1} равно: {2}", base, exponent, powerResult);
+					std::println("Р§РёСЃР»Рѕ {0} РІ СЃС‚РµРїРµРЅРё {1} СЂР°РІРЅРѕ: {2}", base, exponent, powerResult);
 				}
 				for (int i = 0; i <= exponent - 1; i++)
 				{
 					powerResult = powerResult * base;
 				}
 				system("cls");
-				std::println("Число {0} в степени {1} равно: {2}", base, exponent, powerResult);
+				std::println("Р§РёСЃР»Рѕ {0} РІ СЃС‚РµРїРµРЅРё {1} СЂР°РІРЅРѕ: {2}", base, exponent, powerResult);
 			}
 			isRunning = false;
 			break;
@@ -170,11 +170,11 @@ int main()
 			int numN;
 			while (true)
 			{
-				std::print("Введите положительное целое число до {0} или '{1}' для выхода из этого режима: ", MAX_SUM_N, EXIT_COMMAND);
+				std::print("Р’РІРµРґРёС‚Рµ РїРѕР»РѕР¶РёС‚РµР»СЊРЅРѕРµ С†РµР»РѕРµ С‡РёСЃР»Рѕ РґРѕ {0} РёР»Рё '{1}' РґР»СЏ РІС‹С…РѕРґР° РёР· СЌС‚РѕРіРѕ СЂРµР¶РёРјР°: ", MAX_SUM_N, EXIT_COMMAND);
 				std::getline(std::cin, userInput);
 				if (userInput == EXIT_COMMAND)
 				{
-					std::println("Выход из выбранного режима.");
+					std::println("Р’С‹С…РѕРґ РёР· РІС‹Р±СЂР°РЅРЅРѕРіРѕ СЂРµР¶РёРјР°.");
 					break;
 				}
 
@@ -184,13 +184,13 @@ int main()
 				}
 				catch (const std::invalid_argument&)
 				{
-					std::println("Ошибка: ввод не должен содержать какой-либо символ.");
+					std::println("РћС€РёР±РєР°: РІРІРѕРґ РЅРµ РґРѕР»Р¶РµРЅ СЃРѕРґРµСЂР¶Р°С‚СЊ РєР°РєРѕР№-Р»РёР±Рѕ СЃРёРјРІРѕР».");
 					continue;
 				}
 
 				if (numN < 0 || numN > MAX_SUM_N)
 				{
-					std::println("Число не должно быть отрицательным и не превышать {0}", MAX_SUM_N);
+					std::println("Р§РёСЃР»Рѕ РЅРµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рј Рё РЅРµ РїСЂРµРІС‹С€Р°С‚СЊ {0}", MAX_SUM_N);
 					continue;
 				}
 				break;
@@ -203,7 +203,7 @@ int main()
 					sumResult = sumResult + i;
 				}
 				system("cls");
-				std::println("Сумма чисел от 1 до {0} равна: {1}", numN, sumResult);
+				std::println("РЎСѓРјРјР° С‡РёСЃРµР» РѕС‚ 1 РґРѕ {0} СЂР°РІРЅР°: {1}", numN, sumResult);
 			}
 			isRunning = false;
 			break;
@@ -211,11 +211,11 @@ int main()
 		case 4:
 			isRunning = true;
 			system("cls");
-			std::println("До свидания! Спасибо за использование программы.");
+			std::println("Р”Рѕ СЃРІРёРґР°РЅРёСЏ! РЎРїР°СЃРёР±Рѕ Р·Р° РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРµ РїСЂРѕРіСЂР°РјРјС‹.");
 			break;
 		default:
 			system("cls");
-			std::println("Некорректный выбор. Пожалуйста, введите число от 1 до 4.");
+			std::println("РќРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ РІС‹Р±РѕСЂ. РџРѕР¶Р°Р»СѓР№СЃС‚Р°, РІРІРµРґРёС‚Рµ С‡РёСЃР»Рѕ РѕС‚ 1 РґРѕ 4.");
 			isRunning = false;
 			break;
 		}
